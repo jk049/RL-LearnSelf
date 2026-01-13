@@ -63,10 +63,9 @@ def train_on_policy_agent(env, agent, num_episodes, args):
 def train_off_policy_agent(env, agent, replay_buffer, args):
     return_list = []
     wandb.init(project = args.wandb_project,
-               name = args.exp_name,
+               name = f"{args.exp_name}-{args.exp_para}",
                config = vars(args),
-               save_code = args.save_code,
-               monitor_gym = args.capture_video)
+               save_code = True)
 
     for i in range(10):
         with tqdm(total=int(args.num_episodes/10), desc='Iteration %d' % i) as pbar:
